@@ -76,7 +76,7 @@ describe("a scrollbar", function()
         lib = NewClient()
         list = CreateFrame("Frame")
         scrolled = {}
-        bar = lib:CreateScrollBar(list, function(offset)
+        bar = lib:CreateScrollBar(list, lib.SkinMixin, function(offset)
             scrolled[#scrolled + 1] = offset
         end)
     end)
@@ -185,5 +185,28 @@ describe("a picker", function()
         })
         local chip = lib:CreatePicker(UIParent, skin, function() end)
         assert.are.same({ chip }, skinned)
+    end)
+
+    it("takes a skin's scrollbars and close button: the grid's, the pick list's and the Builder's", function()
+        local bars, closes = {}, {}
+        local skin = CreateFromMixins(lib.SkinMixin, {
+            ScrollBar = function(_, bar)
+                bars[#bars + 1] = bar
+            end,
+            CloseButton = function(_, button)
+                closes[#closes + 1] = button
+            end,
+        })
+        local view = require("tests.fixtures").Schema(lib):NewView()
+        local grid = lib:CreateGrid(UIParent, view, skin)
+        local chip = lib:CreatePicker(UIParent, skin, function() end)
+        chip:SetChoices({ 1 }, { "Cat" }, 1)
+        frames.Click(chip)
+        local builder = lib:CreateBuilder(view, skin)
+        assert.are.same({ grid.bar, lib.pickList.bar, builder.bar }, bars)
+        assert.are.same({ builder.close }, closes)
+        -- The plain skin leaves them as they are.
+        lib.SkinMixin:ScrollBar(grid.bar)
+        lib.SkinMixin:CloseButton(builder.close)
     end)
 end)

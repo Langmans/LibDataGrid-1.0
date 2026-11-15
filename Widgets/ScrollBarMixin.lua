@@ -42,11 +42,12 @@ local function OnValueChanged(bar, value)
     bar:ScrollTo(value)
 end
 
----A scrollbar on the right of `list`, outside it. OnScroll gets the new offset.
+---A scrollbar on the right of `list`, outside it, in `skin`'s look. OnScroll gets the new offset.
 ---@param list Frame
+---@param skin LibDataGridSkinMixin
 ---@param OnScroll fun(offset: number)
 ---@return LibDataGridScrollBarMixin
-function lib:CreateScrollBar(list, OnScroll)
+function lib:CreateScrollBar(list, skin, OnScroll)
     local bar = Mixin(CreateFrame("Slider", nil, list), ScrollBarMixin) --[[@as LibDataGridScrollBarMixin]]
     bar:SetOrientation("VERTICAL")
     bar:SetWidth(WIDTH)
@@ -63,6 +64,7 @@ function lib:CreateScrollBar(list, OnScroll)
     list:SetScript("OnMouseWheel", function(_, delta)
         bar:ScrollTo(bar.offset - delta)
     end)
+    skin:ScrollBar(bar)
     return bar
 end
 

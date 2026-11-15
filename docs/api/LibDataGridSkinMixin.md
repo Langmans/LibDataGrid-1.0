@@ -28,6 +28,20 @@ A button made with UIPanelButtonTemplate.
 |------|------|-------------|
 | `button` | `Button` |  |
 
+### CloseButton
+
+```lua
+function LibDataGridSkinMixin:CloseButton(button)
+```
+
+A dialog's close button, made with UIPanelCloseButton.
+
+**Parameters:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `button` | `Button` |  |
+
 ### EditBox
 
 ```lua
@@ -92,6 +106,20 @@ to show (not for parsing); a | doubled, as they show || as one bar.
 | Type | Description |
 |------|-------------|
 | `string` |  |
+
+### ScrollBar
+
+```lua
+function LibDataGridSkinMixin:ScrollBar(bar)
+```
+
+A scrollbar beside a list: a plain vertical Slider with a thumb texture.
+
+**Parameters:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `bar` | `Slider` |  |
 
 ### Stripe
 

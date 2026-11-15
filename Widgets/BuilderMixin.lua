@@ -58,6 +58,7 @@ local KIND = { group = "group", condition = "condition", add = "add" }
 ---@field lines LibDataGridBuilderLine[]
 ---@field body Frame
 ---@field bar LibDataGridScrollBarMixin
+---@field close Button
 ---@field preview FontString
 local BuilderMixin = {}
 lib.BuilderMixin = BuilderMixin
@@ -491,13 +492,15 @@ function lib:CreateBuilder(view, skin, ...)
     title:SetPoint("TOPLEFT", PAD, -PAD)
     title:SetText(L.BUILDER_TITLE)
     builder.skin:Font(title)
-    CreateFrame("Button", nil, builder, "UIPanelCloseButton"):SetPoint("TOPRIGHT", -2, -2)
+    builder.close = CreateFrame("Button", nil, builder, "UIPanelCloseButton")
+    builder.close:SetPoint("TOPRIGHT", -2, -2)
+    builder.skin:CloseButton(builder.close)
 
     builder.body = CreateFrame("Frame", nil, builder)
     builder.body:SetPoint("TOPLEFT", PAD, -TITLE)
     builder.body:SetPoint("TOPRIGHT", -PAD - lib.SCROLLBAR_WIDTH - 2, -TITLE)
     builder.body:SetHeight(LINES * LINE)
-    builder.bar = lib:CreateScrollBar(builder.body, function()
+    builder.bar = lib:CreateScrollBar(builder.body, builder.skin, function()
         builder:Draw()
     end)
     for index = 1, LINES do

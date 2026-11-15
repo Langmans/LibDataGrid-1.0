@@ -244,6 +244,20 @@ local skin = CreateFromMixins(DG.SkinMixin, {
 local box = DG:CreateFilterBox(panel, view, skin)
 ```
 
+What a skin can change, each a method taking the frame:
+
+| method | what | plain |
+|---|---|---|
+| `Backdrop(frame)` | panels and dialogs (BackdropTemplate) | dark, 0.95 opaque |
+| `Field(frame)` | picker chips and value boxes | a faint white back |
+| `Font(fontString)` | labels | as the template made them |
+| `Button(button)` | UIPanelButtonTemplate buttons | as is |
+| `EditBox(box)` | InputBoxTemplate boxes | as is |
+| `ScrollBar(bar)` | the grid's, pick list's and Builder's scrollbars (a Slider) | as is |
+| `CloseButton(button)` | the Builder's close button (UIPanelCloseButton) | as is |
+| `Stripe(texture)` | every other grid row | white at 0.12 |
+| `TokenColour(kind)` | the colour of a piece of filter text | see below |
+
 The filter box colours its text by kind while it is not being typed in (plain
 while it is, so the cursor and a marked error sit where they should), and the
 Builder colours the filter under its lines the same way. The colours come from

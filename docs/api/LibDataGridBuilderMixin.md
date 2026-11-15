@@ -6,6 +6,7 @@ Inherits: Frame, Region, ScriptRegion, Object, FrameScriptObject, ScriptRegionRe
 |------|------|-------------|
 | bar | `LibDataGridScrollBarMixin` |  |
 | body | `Frame` |  |
+| close | `Button` |  |
 | columnKeys | `number \| string \| boolean[]` |  |
 | columnLabels | `string[]` |  |
 | count | `number` | how many entries the last draw had |

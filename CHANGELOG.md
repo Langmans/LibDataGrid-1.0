@@ -33,3 +33,5 @@
 - && and || for AND and OR; a | typed in an edit box handled as the game keeps
   it (DG.ToEditBox, DG.FromEditBox).
 - In-game tests through WoWUnit, in development copies.
+- SkinMixin:ScrollBar and SkinMixin:CloseButton: a skin styles the scrollbars
+  and the Builder's close button too. lib:CreateScrollBar takes the skin.

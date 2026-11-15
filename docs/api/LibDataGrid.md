@@ -129,7 +129,7 @@ function LibDataGrid:CreatePicker(parent, skin, OnPick)
 ### CreateScrollBar
 
 ```lua
-function LibDataGrid:CreateScrollBar(list, OnScroll)
+function LibDataGrid:CreateScrollBar(list, skin, OnScroll)
   -> LibDataGridScrollBarMixin
 ```
 
@@ -138,6 +138,7 @@ function LibDataGrid:CreateScrollBar(list, OnScroll)
 | Name | Type | Description |
 |------|------|-------------|
 | `list` | `Frame` |  |
+| `skin` | `LibDataGridSkinMixin` |  |
 | `OnScroll` | `fun(offset: number)` |  |
 
 **Returns:**

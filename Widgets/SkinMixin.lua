@@ -87,3 +87,11 @@ function SkinMixin:Button(button) end
 ---An edit box made with InputBoxTemplate.
 ---@param box EditBox
 function SkinMixin:EditBox(box) end
+
+---A scrollbar beside a list: a plain vertical Slider with a thumb texture.
+---@param bar Slider
+function SkinMixin:ScrollBar(bar) end
+
+---A dialog's close button, made with UIPanelCloseButton.
+---@param button Button
+function SkinMixin:CloseButton(button) end

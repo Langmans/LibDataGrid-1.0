@@ -82,7 +82,7 @@ local function PickList(skin)
         row:SetScript("OnClick", OnRowClick)
         list.rows[index] = row
     end
-    list.bar = lib:CreateScrollBar(list.inner, function()
+    list.bar = lib:CreateScrollBar(list.inner, skin, function()
         Fill(list)
     end)
     lib.pickList = list
