@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### MINOR 2
+
+- A grid shows and hides its columns while it is up: `grid:SetColumnShown(key,
+  shown)` and `grid:IsColumnShown(key)`. A hidden column stays in the schema, so
+  filter text and the sort keep working on it; the fill columns take its room.
+
+### MINOR 1
+
 - Schemas of columns (string, number, enum, boolean, date), each a mixin a
   caller can extend.
 - Filter text with AND/OR/NOT (also & | !), brackets, and per type the

@@ -42,8 +42,9 @@ frames, with a skin an addon can swap for its own look.
 
 The major version is in the name: `LibDataGrid-1.0` keeps its API; a change
 that breaks it becomes `LibDataGrid-2.0`. Within it, `MINOR` in
-`LibDataGrid-1.0.lua` is a whole number that goes up by one with every release,
-and the release tag is that same number. LibStub keeps the copy with the
+`LibDataGrid-1.0.lua` is a whole number that goes up by one with every new
+feature, so two addons that embed different copies get the one that can do the
+most; a release's tag is the MINOR it ships. LibStub keeps the copy with the
 highest minor. CI fails on a release tag that is not MINOR.
 
 ## Development
