@@ -86,13 +86,56 @@ function LibDataGridGridMixin:FindColumn(key)
 |------|-------------|
 | `LibDataGridColumnMixin` |  |
 
+### GridColumn
+
+```lua
+function LibDataGridGridMixin:GridColumn(key)
+  -> LibDataGridGridColumn
+```
+
+The grid's entry for a column; an error for a key the grid has no column of.
+
+**Parameters:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `key` | `string` |  |
+
+**Returns:**
+
+| Type | Description |
+|------|-------------|
+| `LibDataGridGridColumn` |  |
+
+### IsColumnShown
+
+```lua
+function LibDataGridGridMixin:IsColumnShown(key)
+  -> boolean
+```
+
+Whether a column the grid has shows (SetColumnShown).
+
+**Parameters:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `key` | `string` |  |
+
+**Returns:**
+
+| Type | Description |
+|------|-------------|
+| `boolean` |  |
+
 ### Layout
 
 ```lua
 function LibDataGridGridMixin:Layout()
 ```
 
-Places the headers and cells by the columns' widths, and makes as many lines as fit.
+Places the headers and cells by the shown columns' widths, hides a hidden column's, and makes as  
+many lines as fit.
 
 ### NewCell
 
@@ -150,6 +193,23 @@ function LibDataGridGridMixin:Refresh()
 ```
 
 Runs the view over the rows again and draws them.
+
+### SetColumnShown
+
+```lua
+function LibDataGridGridMixin:SetColumnShown(key, shown)
+```
+
+Shows a column that was added, or hides it, while the grid is up: the others are laid out again,  
+the fill columns taking the room a hidden one leaves. A hidden column stays in the schema, so  
+filter text and the sort keep working on it; its cells are kept for when it shows again.
+
+**Parameters:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `key` | `string` |  |
+| `shown` | `boolean` |  |
 
 ### SetRows
 

@@ -187,6 +187,7 @@ grid:AddFillColumn("name", 2)                       -- a share of the room, by w
 grid:AddFixedWidthColumn("level", 50)
 grid:AddFillColumn("family")
 grid:SetRows(beasts)                                -- again, or grid:Refresh(), when they change
+grid:SetColumnShown("level", false)                 -- out of the grid, still in filter text and sort
 ```
 
 - **Filter box**: Enter or Apply applies the text; text that does not parse

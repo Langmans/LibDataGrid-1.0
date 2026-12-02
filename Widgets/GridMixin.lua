@@ -17,6 +17,7 @@ local DOWN, UP = { 0, 0.5625, 0, 1 }, { 0, 0.5625, 1, 0 }
 ---@field column LibDataGridColumnMixin
 ---@field width number? fixed
 ---@field weight number? a share of what the fixed columns leave
+---@field hidden true? out of the grid for now (SetColumnShown); still in the schema
 
 ---@class LibDataGridGridHead: Button
 ---@field key string
@@ -120,6 +121,33 @@ function GridMixin:AddFillColumn(key, weight)
     self:AddColumn({ column = self:FindColumn(key), weight = weight or 1 })
 end
 
+---The grid's entry for a column; an error for a key the grid has no column of.
+---@param key string
+---@return LibDataGridGridColumn
+function GridMixin:GridColumn(key)
+    for _, entry in ipairs(self.columns) do
+        if entry.column.key == key then return entry end
+    end
+    error(('LibDataGrid-1.0: no column "%s" in the grid'):format(key), 0)
+end
+
+---Shows a column that was added, or hides it, while the grid is up: the others are laid out again,
+---the fill columns taking the room a hidden one leaves. A hidden column stays in the schema, so
+---filter text and the sort keep working on it; its cells are kept for when it shows again.
+---@param key string
+---@param shown boolean
+function GridMixin:SetColumnShown(key, shown)
+    self:GridColumn(key).hidden = not shown or nil
+    self:Layout()
+end
+
+---Whether a column the grid has shows (SetColumnShown).
+---@param key string
+---@return boolean
+function GridMixin:IsColumnShown(key)
+    return not self:GridColumn(key).hidden
+end
+
 ---A text cell for a column without a renderer.
 ---@param line LibDataGridGridLine
 ---@param column LibDataGridColumnMixin
@@ -132,11 +160,14 @@ function GridMixin:NewCell(line, column)
     return cell
 end
 
----Places the headers and cells by the columns' widths, and makes as many lines as fit.
+---Places the headers and cells by the shown columns' widths, hides a hidden column's, and makes as
+---many lines as fit.
 function GridMixin:Layout()
     local fixed, weights = 0, 0
     for _, entry in ipairs(self.columns) do
-        fixed, weights = fixed + (entry.width or 0), weights + (entry.weight or 0)
+        if not entry.hidden then
+            fixed, weights = fixed + (entry.width or 0), weights + (entry.weight or 0)
+        end
     end
     local left = math.max(0, self:GetWidth() - lib.SCROLLBAR_WIDTH - 2 - fixed)
     local visible = math.max(0, math.floor((self:GetHeight() - HEADER) / ROW))
@@ -156,7 +187,9 @@ function GridMixin:Layout()
     end
     local x = 0
     for i, entry in ipairs(self.columns) do
-        local width = entry.width or left * entry.weight / weights
+        local shown = not entry.hidden
+        local width = shown and (entry.width or left * entry.weight / weights) or 0
+        self.heads[i]:SetShown(shown)
         self.heads[i]:SetWidth(width)
         self.heads[i]:ClearAllPoints()
         self.heads[i]:SetPoint("TOPLEFT", x, 0)
@@ -169,7 +202,8 @@ function GridMixin:Layout()
             end
             -- A renderer's region takes the whole column; a text keeps a margin each side.
             local pad = renderer and 0 or PAD
-            cell:SetWidth(width - 2 * pad)
+            cell:SetShown(shown)
+            cell:SetWidth(math.max(0, width - 2 * pad))
             cell:ClearAllPoints()
             cell:SetPoint("LEFT", x + pad, 0)
         end
@@ -193,7 +227,9 @@ function GridMixin:Draw()
         if row then
             for i, entry in ipairs(self.columns) do
                 local column = entry.column
-                if column.renderer then
+                if entry.hidden then
+                    -- Nothing to fill: its cells are hidden.
+                elseif column.renderer then
                     column.renderer:Fill(line.cells[i], row, column)
                 else
                     (line.cells[i] --[[@as FontString]]):SetText(column:CellText(row))

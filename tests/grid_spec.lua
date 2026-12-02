@@ -16,14 +16,14 @@ describe("a grid", function()
         grid:SetRows(fixtures.Rows())
     end)
 
-    ---The texts of the shown lines, one string per line.
+    ---The texts of the shown lines' shown cells, one string per line.
     local function lines()
         local out = {}
         for _, line in ipairs(grid.lines) do
             if line:IsShown() then
                 local cells = {}
-                for i, cell in ipairs(line.cells) do
-                    cells[i] = cell:GetText()
+                for _, cell in ipairs(line.cells) do
+                    if cell:IsShown() then cells[#cells + 1] = cell:GetText() end
                 end
                 out[#out + 1] = table.concat(cells, "|")
             end
@@ -39,6 +39,36 @@ describe("a grid", function()
         -- 412 wide, less the scrollbar (12 and 2 apart) and the 50 fixed: 348 shared 2 to 1.
         assert.are.same({ 50, 232, 116 }, widths)
         assert.are.equal("Level", grid.heads[1].label:GetText())
+    end)
+
+    it("hides a column and shows it again while it is up, the fill columns taking its room", function()
+        ---The heads' widths, and which show.
+        local function heads()
+            local widths, shown = {}, {}
+            for i, head in ipairs(grid.heads) do
+                widths[i], shown[i] = head:GetWidth(), head:IsShown()
+            end
+            return widths, shown
+        end
+        assert.is_true(grid:IsColumnShown("level"))
+        grid:SetColumnShown("level", false)
+        assert.is_false(grid:IsColumnShown("level"))
+        local widths, shown = heads()
+        assert.are.same({ false, true, true }, shown)
+        -- 412 wide, less the scrollbar: 398 shared 2 to 1.
+        assert.are.same({ 398 * 2 / 3, 398 / 3 }, { widths[2], widths[3] })
+        assert.are.same({ "TOPLEFT", 0, 0 }, { grid.heads[2]:GetPoint() }, "the first shown column at the left edge")
+        assert.is_false(grid.lines[1].cells[1]:IsShown(), "its cells hidden")
+        view:SetFilterText("[Level] > 30")
+        assert.are.same({ "Broken Tooth|Cat" }, lines(), "filter text still knows it")
+        grid:SetColumnShown("level", true)
+        widths, shown = heads()
+        assert.are.same({ true, true, true }, shown)
+        assert.are.same({ 50, 232, 116 }, widths)
+        assert.is_true(grid.lines[1].cells[1]:IsShown(), "the same cells again")
+        assert.has_error(function()
+            grid:SetColumnShown("nope", false)
+        end, 'LibDataGrid-1.0: no column "nope" in the grid')
     end)
 
     it("shows the rows that pass, as many as fit, each column's value as text", function()
