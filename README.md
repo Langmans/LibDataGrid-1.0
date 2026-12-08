@@ -28,6 +28,8 @@ it), a grid (headers that sort, Ctrl for a second key, a scrollbar) and a Builde
 dialog for AND/OR groups with column, operator and value chips. All plain
 frames, with a skin an addon can swap for its own look.
 
+![The filter box with "[Level] <= 20 AND ([Family] = Cat OR [Speed] < 2.0)" coloured per kind of token, the grid of beasts that pass it sorted on Level and then on Name, and the Builder dialog with the same filter as an AND group holding a condition and an OR group of two.](docs/images/widgets.svg)
+
 ## Docs
 
 - [Using it in an addon](docs/usage.md): embedding, columns, filter text, the
