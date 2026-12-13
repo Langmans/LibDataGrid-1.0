@@ -3,6 +3,36 @@
 
 local frames = require("tests.frames")
 
+describe("the widgets' words", function()
+    local TRANSLATED = { "APPLY", "CANCEL", "BUILDER", "BUILDER_TITLE", "ADD_CONDITION", "ADD_GROUP" }
+
+    it("are in the game's language, with the filter's own words as they are typed", function()
+        assert.are.equal("Apply", NewClient().L.APPLY)
+        local german = NewClient("deDE").L
+        assert.are.equal("Anwenden", german.APPLY)
+        assert.are.equal("AND", german.AND)
+        assert.are.equal("Apply", NewClient("xxXX").L.APPLY, "one we don't have")
+    end)
+
+    it("are all there in every language of the game", function()
+        local english = NewClient().L
+        for _, locale in ipairs({ "deDE", "esES", "esMX", "frFR", "itIT", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }) do
+            local words = NewClient(locale).L
+            for _, key in ipairs(TRANSLATED) do
+                assert.are_not.equal(english[key], words[key], locale .. " " .. key)
+            end
+        end
+    end)
+
+    it("stay as an addon set them when a newer copy loads", function()
+        local lib = NewClient("deDE")
+        lib.L.APPLY = "Los"
+        LibStub.minors["LibDataGrid-1.0"] = 0
+        LoadTocAgain()
+        assert.are.equal("Los", lib.L.APPLY)
+    end)
+end)
+
 describe("the skin", function()
     local lib
     before_each(function()

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### MINOR 3
+
+- The widgets' words are in the language of the game; what an addon sets in
+  `DG.L` still goes before them.
+
 ### MINOR 2
 
 - A grid shows and hides its columns while it is up: `grid:SetColumnShown(key,

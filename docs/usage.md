@@ -285,8 +285,11 @@ local skin = CreateFromMixins(DG.SkinMixin, {
 `schema:Tokens(text)` gives the pieces themselves (`{ kind, start, finish }`),
 for an addon that colours filter text elsewhere.
 
-The words (`Apply`, `Builder`, `+ condition`, ...) are in `DG.L`; an addon with
-its own locales sets them after loading.
+The words (`Apply`, `Builder`, `+ condition`, ...) are in `DG.L`, in the
+language of the game; an addon that wants others sets them after loading. `AND`,
+`OR` and `NOT` are the same in every language, as they are typed in the filter box.
+Better translations are welcome: they are in `Widgets\Strings.lua`, not on
+CurseForge, whose packager fills in none in an embedded library.
 
 ### Trying them in the game
 

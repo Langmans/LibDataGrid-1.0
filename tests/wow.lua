@@ -13,10 +13,15 @@ local function LoadToc()
 end
 
 ---A fresh client with the library loaded; returns the library.
+---@param locale string? the game's language; English without
 ---@return LibDataGrid
-function NewClient()
+function NewClient(locale)
     LibStub = nil
     frames.Install()
+
+    function GetLocale()
+        return locale or "enUS"
+    end
 
     function Mixin(object, ...)
         for i = 1, select("#", ...) do

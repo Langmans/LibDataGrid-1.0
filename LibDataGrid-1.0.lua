@@ -9,7 +9,7 @@
 --   view:Refresh(rows, shown)
 
 -- MINOR goes up by one with every new feature, and a release's tag is the MINOR it ships (README).
-local MAJOR, MINOR = "LibDataGrid-1.0", 2
+local MAJOR, MINOR = "LibDataGrid-1.0", 3
 
 ---@type LibDataGrid?
 local lib = LibStub:NewLibrary(MAJOR, MINOR)
