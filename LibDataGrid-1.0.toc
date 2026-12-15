@@ -1,6 +1,7 @@
 ## Interface: 16001, 11509
 ## Title: LibDataGrid-1.0
 ## Notes: Filters and sorts lists of rows: AND/OR filter expressions and multi-column sorting.
+## IconTexture: Interface\Icons\INV_Misc_Spyglass_03
 ## Author: Langmans
 ## Version: @project-version@
 ## X-License: MIT
