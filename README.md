@@ -10,6 +10,10 @@ data grid does it: a filter written as text, such as
 or built as a tree of AND/OR groups, and a sort on several columns at once
 (Ctrl-click a header to add a key). Works on WoW: Forever and Classic Era.
 
+> [!NOTE]
+> **Inspiration:** the advanced filter of AG Grid, a data grid for websites. WoW had no library
+> that filters and sorts lists like that, so I made one.
+
 ```lua
 local DG = LibStub("LibDataGrid-1.0")
 local view = DG:NewSchema({
